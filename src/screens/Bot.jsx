@@ -389,9 +389,14 @@ const ChatBot = () => {
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             ) : (
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
-                <path d="M4 5h16v11H11l-5 4v-4H4z" />
-                <path d="M8.5 10.5h7" />
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round">
+                <rect x="4.5" y="8" width="15" height="11" rx="3.5" />
+                <path d="M12 8V5" />
+                <circle cx="12" cy="3.9" r="1.1" fill="currentColor" />
+                <path d="M2.5 12.5v3M21.5 12.5v3" />
+                <circle cx="9.2" cy="12.6" r="1.25" fill="currentColor" stroke="none" />
+                <circle cx="14.8" cy="12.6" r="1.25" fill="currentColor" stroke="none" />
+                <path d="M9.5 16h5" />
               </svg>
             )}
           </span>
