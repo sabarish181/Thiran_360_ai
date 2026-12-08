@@ -238,7 +238,7 @@ const ChatBot = () => {
         }
         .t360-launcher:hover { transform: scale(1.06); }
         .t360-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: t360-spin 24s linear infinite; }
-        .t360-ring text { font: 600 10.5px 'Hanken Grotesk', sans-serif; fill: #CFE3E1; letter-spacing: .04em; }
+        .t360-ring text { font: 600 10.5px 'Hanken Grotesk', sans-serif; fill: #D97706; letter-spacing: .04em; }
         .t360-core {
           position: absolute; inset: 22px; border-radius: 50%;
           background: var(--marigold); color: var(--ink);
