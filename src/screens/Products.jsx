@@ -54,15 +54,18 @@ const ProductsPage = ({ setPage }) => (
       /* Card Hover Effects */
       .product-showcase-card {
         background: rgba(255, 255, 255, 0.95);
-        border-radius: 20px;
-        padding: 32px;
-        width: 335px;
-        margin-bottom: 24px;
+        border-radius: 22px;
+        padding: 26px;
+        width: 100%;
+        margin-bottom: 0;
         border: 1px solid rgba(226, 232, 240, 0.8);
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         position: relative;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 290px;
       }
 
       .product-showcase-card:hover {
@@ -91,19 +94,28 @@ const ProductsPage = ({ setPage }) => (
       }
 
       /* IoT Card Styles */
+      .iot-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
       .iot-card {
         background: rgba(255, 255, 255, 0.92);
-        border-radius: 18px;
-        padding: 28px;
-        margin-bottom: 20px;
+        border-radius: 22px;
+        padding: 26px;
+        margin-bottom: 0;
         border: 1px solid rgba(226, 232, 240, 0.8);
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
         transition: all 0.3s ease;
         position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
       }
 
       .iot-card:hover {
-        transform: translateX(5px);
+        transform: translateY(-4px);
         box-shadow: 0 12px 30px rgba(30, 64, 175, 0.12);
         border-color: rgba(59, 130, 246, 0.4);
       }
@@ -112,16 +124,25 @@ const ProductsPage = ({ setPage }) => (
       .corporate-card-watermark {
         background: rgba(255, 255, 255, 0.98);
         border-radius: 24px;
-        padding: 48px;
+        padding: 32px;
         box-shadow: 0 8px 32px rgba(30, 64, 175, 0.1);
         border: 1px solid rgba(226, 232, 240, 0.8);
         transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 28px;
       }
 
       .corporate-card-watermark:hover {
         transform: translateY(-5px);
         box-shadow: 0 25px 60px rgba(30, 64, 175, 0.18);
         border-color: rgba(59, 130, 246, 0.3);
+      }
+
+      .corporate-card-watermark > div:last-child {
+        grid-column: 1 / -1;
       }
 
       /* Watermark - kept as is */
@@ -184,7 +205,7 @@ const ProductsPage = ({ setPage }) => (
           rgba(59, 130, 246, 0.6), 
           rgba(59, 130, 246, 0.3), 
           transparent);
-        margin: 60px auto;
+        margin: 20px auto;
         border-radius: 50px;
         max-width: 600px;
       }
@@ -207,6 +228,16 @@ const ProductsPage = ({ setPage }) => (
       .feature-tag:hover {
         background: rgba(59, 130, 246, 0.15);
         transform: translateY(-2px);
+      }
+
+      .product-showcase-card > .deploy-btn {
+        align-self: flex-start;
+        margin-top: auto;
+      }
+
+      .section-divider {
+        max-width: 1200px;
+        margin: 0 auto 40px;
       }
 
       /* Section Badge */
@@ -253,6 +284,72 @@ const ProductsPage = ({ setPage }) => (
         position: relative;
         z-index: 1;
       }
+
+      @media (max-width: 900px) {
+        .iot-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .corporate-card-watermark {
+          column-gap: 20px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .iot-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .product-showcase-card,
+        .iot-card,
+        .corporate-card-watermark {
+          padding: 20px;
+          border-radius: 18px;
+        }
+
+        .corporate-card-watermark {
+          grid-template-columns: 1fr;
+        }
+
+        .corporate-card-watermark > div:last-child {
+          grid-column: auto;
+        }
+
+        .product-showcase-card {
+          min-height: 0;
+        }
+
+        .product-showcase-card > .deploy-btn {
+          align-self: stretch;
+          justify-content: center;
+        }
+
+        .section-divider {
+            margin: 0 auto 28px;
+        }
+
+        .platform-badge {
+          white-space: normal;
+          text-align: center;
+        }
+
+        .section-badge {
+          padding: 8px 16px;
+          font-size: 0.85rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .product-showcase-card,
+        .iot-card,
+        .corporate-card-watermark,
+        .deploy-btn {
+          animation: none;
+          opacity: 1;
+          transition: none;
+        }
+      }
     `}</style>
 
     {/* Hero Section */}
@@ -275,42 +372,44 @@ const ProductsPage = ({ setPage }) => (
         </p>
       </div>
 
-      <div className="iot-card">
-        <h3 style={styles.productCardTitle}>🏠 Home and Industry Automation</h3>
-        <p style={styles.productDescription}>
-          Comprehensive automation platform enabling seamless control of lighting systems, 
-          real-time EB usage monitoring, and intelligent door lock management.
-        </p>
-        <div style={{marginTop: '16px'}}>
-          <span className="feature-tag">Energy Monitoring</span>
-          <span className="feature-tag">Smart Lighting</span>
-          <span className="feature-tag">Access Control</span>
+      <div className="iot-grid">
+        <div className="iot-card">
+          <h3 style={styles.productCardTitle}>🏠 Home and Industry Automation</h3>
+          <p style={styles.productDescription}>
+            Comprehensive automation platform enabling seamless control of lighting systems, 
+            real-time EB usage monitoring, and intelligent door lock management.
+          </p>
+          <div style={{marginTop: '16px'}}>
+            <span className="feature-tag">Energy Monitoring</span>
+            <span className="feature-tag">Smart Lighting</span>
+            <span className="feature-tag">Access Control</span>
+          </div>
         </div>
-      </div>
 
-      <div className="iot-card">
-        <h3 style={styles.productCardTitle}>📊 Smart Monitoring System</h3>
-        <p style={styles.productDescription}>
-          Integrated platform combining real-time energy consumption analytics with secure 
-          biometric door access and predictive maintenance alerts.
-        </p>
-        <div style={{marginTop: '16px'}}>
-          <span className="feature-tag">Real-time Analytics</span>
-          <span className="feature-tag">Predictive Alerts</span>
-          <span className="feature-tag">Remote Control</span>
+        <div className="iot-card">
+          <h3 style={styles.productCardTitle}>📊 Smart Monitoring System</h3>
+          <p style={styles.productDescription}>
+            Integrated platform combining real-time energy consumption analytics with secure 
+            biometric door access and predictive maintenance alerts.
+          </p>
+          <div style={{marginTop: '16px'}}>
+            <span className="feature-tag">Real-time Analytics</span>
+            <span className="feature-tag">Predictive Alerts</span>
+            <span className="feature-tag">Remote Control</span>
+          </div>
         </div>
-      </div>
 
-      <div className="iot-card">
-        <h3 style={styles.productCardTitle}>📍 GPS Tracking & Automation</h3>
-        <p style={styles.productDescription}>
-          Location-intelligent automation system with geofencing capabilities, asset tracking, 
-          and automated trigger actions based on proximity.
-        </p>
-        <div style={{marginTop: '16px'}}>
-          <span className="feature-tag">Geofencing</span>
-          <span className="feature-tag">Fleet Management</span>
-          <span className="feature-tag">Auto-triggers</span>
+        <div className="iot-card">
+          <h3 style={styles.productCardTitle}>📍 GPS Tracking & Automation</h3>
+          <p style={styles.productDescription}>
+            Location-intelligent automation system with geofencing capabilities, asset tracking, 
+            and automated trigger actions based on proximity.
+          </p>
+          <div style={{marginTop: '16px'}}>
+            <span className="feature-tag">Geofencing</span>
+            <span className="feature-tag">Fleet Management</span>
+            <span className="feature-tag">Auto-triggers</span>
+          </div>
         </div>
       </div>
     </section>
@@ -477,8 +576,8 @@ const ProductsPage = ({ setPage }) => (
           }
         ].map((product, i) => (
           <div key={i} className="product-showcase-card">
-            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '12px'}}>
-              <h3 style={styles.productCardTitle}>{product.name}</h3>
+            <div className="mobile-product-heading" style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', marginBottom: '12px'}}>
+              <h3 style={{...styles.productCardTitle, flex: '1 1 150px', marginBottom: 0}}>{product.name}</h3>
               <span className="platform-badge" style={styles.platformBadge}>
                 {product.platforms}
               </span>
@@ -500,23 +599,26 @@ const styles = {
   productsPageWrapper: {
     background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
     minHeight: '100vh',
-    padding: '120px 24px 80px',
+    padding: '108px clamp(18px, 4vw, 48px) 64px',
     position: 'relative',
   },
 
   productsHero: {
-    textAlign: 'center',
-    marginBottom: '80px',
-    paddingTop: '40px',
+    textAlign: 'left',
+    maxWidth: '1200px',
+    margin: '0 auto 56px',
+    padding: '24px 0 42px',
+    borderBottom: '1px solid rgba(148, 163, 184, 0.18)',
     animation: 'fadeIn 1s ease-out',
   },
 
   productsMainTitle: {
-    fontSize: 'clamp(2.5rem, 5vw, 3.5rem)',
+    fontSize: 'clamp(2.7rem, 6vw, 4.5rem)',
     fontWeight: '800',
     color: '#ffffff',
-    marginBottom: '20px',
-    lineHeight: '1.2',
+    marginBottom: '16px',
+    lineHeight: '1.08',
+    letterSpacing: '-0.04em',
   },
 
   gradientText: {
@@ -529,19 +631,19 @@ const styles = {
   productsSubtitle: {
     fontSize: '1.2rem',
     color: '#cbd5e1',
-    maxWidth: '700px',
-    margin: '0 auto',
+    maxWidth: '640px',
+    margin: '0',
     lineHeight: '1.6',
   },
 
   productSection: {
     maxWidth: '1200px',
-    margin: '0 auto 80px',
+    margin: '0 auto 40px',
   },
 
   sectionHeader: {
-    textAlign: 'center',
-    marginBottom: '50px',
+    textAlign: 'left',
+    marginBottom: '24px',
     animation: 'fadeIn 0.8s ease-out',
   },
 
@@ -549,20 +651,20 @@ const styles = {
     fontSize: 'clamp(2rem, 4vw, 2.5rem)',
     fontWeight: '700',
     color: '#ffffff',
-    marginBottom: '12px',
+    marginBottom: '10px',
   },
 
   sectionDescription: {
     fontSize: '1.1rem',
     color: '#94a3b8',
-    maxWidth: '600px',
-    margin: '0 auto',
+    maxWidth: '640px',
+    margin: '0',
   },
 
   productsGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))',
-    gap: '30px',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+    gap: '20px',
   },
 
   productCardTitle: {
@@ -579,14 +681,14 @@ const styles = {
   },
 
   corporateSection: {
-    maxWidth: '1000px',
-    margin: '0 auto 80px',
+    maxWidth: '1200px',
+    margin: '0 auto 40px',
   },
 
   corporateCard: {
     background: 'rgba(255, 255, 255, 0.98)',
     borderRadius: '24px',
-    padding: '40px',
+    padding: '36px',
     boxShadow: '0 8px 32px rgba(30, 64, 175, 0.1)',
   },
 

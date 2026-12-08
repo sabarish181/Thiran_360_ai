@@ -350,11 +350,11 @@ const ChatBot = () => {
         @keyframes t360-spin { to { transform: rotate(360deg); } }
         @keyframes t360-tag-in { from { opacity: 0; transform: translateX(14px) scale(.9); } to { opacity: 1; transform: none; } }
 
-        @media (max-width: 480px) {
+        @media (max-width: 600px) {
           .t360-launcher { right: 16px; bottom: 16px; width: 80px; height: 80px; }
           .t360-core { inset: 19px; }
           .t360-tag { right: 108px; bottom: 36px; }
-          .t360-panel { right: 12px; left: 12px; width: auto; bottom: 108px; height: min(600px, calc(100dvh - 130px)); }
+          .t360-panel { right: 12px; left: 12px; width: auto; bottom: 108px; height: min(600px, calc(100dvh - 124px)); }
         }
         @media (prefers-reduced-motion: reduce) {
           .t360-ring, .t360-wait svg { animation: none; }
