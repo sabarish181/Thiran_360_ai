@@ -1261,6 +1261,11 @@ html{scroll-behavior:smooth}
 .home-v2 .foot-grid button:hover{color:#72dfd0}
 .home-v2 .copy{border-color:rgba(183,213,243,.15);color:#aabed2}
 
+.home-v2 .clients-group{gap:32px;padding-right:32px}
+@media (max-width:600px){
+  .home-v2 .clients-group{gap:20px;padding-right:20px}
+}
+
 .nav .links button:hover,.nav .links button:active{
   color:var(--t360-blue);background:var(--t360-blue-soft)
 }
