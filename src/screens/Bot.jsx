@@ -211,17 +211,15 @@ const ChatBot = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap');
-
         .t360 {
-          --ink: #14262E;
-          --teal: #0E4A57;
-          --teal-deep: #0A3640;
-          --marigold: #F4A81D;
-          --paper: #EEF3F1;
-          --line: #D3DDDA;
-          --muted: #5B6F76;
-          font-family: 'Hanken Grotesk', system-ui, sans-serif;
+          --ink: var(--t360-ink);
+          --teal: var(--t360-blue);
+          --teal-deep: var(--t360-deep);
+          --marigold: var(--t360-aqua);
+          --paper: var(--t360-paper);
+          --line: var(--t360-line);
+          --muted: var(--t360-muted);
+          font-family: 'DM Sans', system-ui, sans-serif;
           color: var(--ink);
         }
         .t360 *, .t360 *::before, .t360 *::after { box-sizing: border-box; }
@@ -238,7 +236,7 @@ const ChatBot = () => {
         }
         .t360-launcher:hover { transform: scale(1.06); }
         .t360-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: t360-spin 24s linear infinite; }
-        .t360-ring text { font: 600 10.5px 'Hanken Grotesk', sans-serif; fill: #D97706; letter-spacing: .04em; }
+        .t360-ring text { font: 600 10.5px 'DM Sans', sans-serif; fill: #8fc3f4; letter-spacing: .04em; }
         .t360-core {
           position: absolute; inset: 22px; border-radius: 50%;
           background: var(--marigold); color: var(--ink);
@@ -286,9 +284,9 @@ const ChatBot = () => {
           flex: none; width: 46px; height: 46px; border-radius: 50%;
           border: 3px solid var(--marigold); border-right-color: rgba(244, 168, 29, .25);
           display: grid; place-items: center;
-          font: 700 .85rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.01em;
+          font: 700 .85rem 'Space Grotesk', sans-serif; letter-spacing: -.01em;
         }
-        .t360-title { margin: 0; font: 700 1.2rem/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -.01em; }
+        .t360-title { margin: 0; font: 700 1.2rem/1.1 'Space Grotesk', sans-serif; letter-spacing: -.01em; }
         .t360-status { margin: 5px 0 0; font-size: .82rem; color: #A9C7C8; display: flex; align-items: center; gap: 6px; }
         .t360-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #5FD39A; }
         .t360-close {
@@ -350,20 +348,115 @@ const ChatBot = () => {
         @keyframes t360-spin { to { transform: rotate(360deg); } }
         @keyframes t360-tag-in { from { opacity: 0; transform: translateX(14px) scale(.9); } to { opacity: 1; transform: none; } }
 
+        .t360-chatbot .t360-launcher {
+          background: rgba(246, 249, 252, .96);
+          border: 1px solid rgba(48,119,197,.22);
+          box-shadow: 0 12px 30px rgba(20,38,62,.2);
+        }
+        .t360-chatbot .t360-launcher:hover,
+        .t360-chatbot .t360-launcher:active {
+          background: linear-gradient(140deg, #63a9f0, #6176ed 62%, #35c5b2);
+          box-shadow: 0 16px 38px rgba(37, 91, 157, .34);
+        }
+        .t360-chatbot .t360-ring text {
+          fill: var(--t360-blue);font-weight:700;
+        }
+        .t360-chatbot .t360-launcher:hover .t360-ring text,
+        .t360-chatbot .t360-launcher:active .t360-ring text { fill: #fff; }
+        .t360-chatbot .t360-core {
+          inset: 23px;background: #f7fbff;color: var(--t360-blue);
+          box-shadow: inset 0 0 0 1px rgba(48,119,197,.2);
+        }
+        .t360-chatbot .t360-tag {
+          border: 1px solid rgba(48,119,197,.14);border-left: 4px solid var(--t360-aqua);
+          border-radius: 14px 14px 5px 14px;background: #fff;color: var(--t360-ink);
+          box-shadow: 0 12px 32px rgba(12,26,46,.18);
+        }
+        .t360-chatbot .t360-panel {
+          border: 1px solid rgba(183,205,225,.7);border-radius: 24px 24px 8px 24px;
+          background: var(--t360-paper);box-shadow: 0 28px 76px rgba(8,24,44,.3);
+        }
+        .t360-chatbot .t360-head {
+          background: linear-gradient(120deg,#10243d,#205da6 76%,#157d8b);
+          color: #fff;border-bottom: 1px solid rgba(255,255,255,.14);
+        }
+        .t360-chatbot .t360-head::before {
+          background-image: radial-gradient(rgba(183,213,243,.34) 1.2px, transparent 1.6px);
+        }
+        .t360-chatbot .t360-badge {
+          border: 1px solid rgba(183,213,243,.34);border-right-color: var(--t360-aqua);
+          background: rgba(255,255,255,.08);color:#fff;
+        }
+        .t360-chatbot .t360-badge img { width: 30px;height: 30px;object-fit:contain; }
+        .t360-chatbot .t360-status { color: #c5d8ea; }
+        .t360-chatbot .t360-close {
+          border-color: rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.06);
+        }
+        .t360-chatbot .t360-close:hover { background:rgba(255,255,255,.16); }
+        .t360-chatbot .t360-close:active { background:var(--t360-blue);border-color:var(--t360-blue); }
+        .t360-chatbot .t360-log { scrollbar-color: #b7cde1 transparent; }
+        .t360-chatbot .t360-msg[data-from="bot"] .t360-bubble {
+          border-color:rgba(48,119,197,.12);border-radius:5px 17px 17px 17px;
+          background:#fff;color:var(--t360-ink);box-shadow:0 6px 16px rgba(20,38,62,.045);
+        }
+        .t360-chatbot .t360-msg[data-from="user"] .t360-bubble {
+          border-radius:17px 5px 17px 17px;
+          background:linear-gradient(130deg,var(--t360-blue),var(--t360-indigo));
+          color:#fff;box-shadow:0 8px 18px rgba(48,119,197,.18);
+        }
+        .t360-chatbot .t360-wait {
+          border-color:rgba(48,119,197,.12);border-radius:5px 17px 17px 17px;
+          background:#fff;box-shadow:0 6px 16px rgba(20,38,62,.045);
+        }
+        .t360-chatbot button.t360-chip {
+          border:1px solid rgba(48,119,197,.26);border-radius:999px;
+          background:rgba(48,119,197,.06);color:var(--t360-blue);
+          transition:transform .18s,background .18s,color .18s,box-shadow .18s;
+        }
+        .t360-chatbot button.t360-chip:hover:not(:disabled) {
+          transform:translateY(-1px);background:var(--t360-blue);color:#fff;
+          box-shadow:0 6px 14px rgba(48,119,197,.2);
+        }
+        .t360-chatbot button.t360-chip:active:not(:disabled) {
+          background:var(--t360-indigo);border-color:var(--t360-indigo);color:#fff;
+          transform:scale(.97);
+        }
+        .t360-chatbot .t360-composer { border-top-color:var(--t360-line);background:#fff; }
+        .t360-chatbot .t360-field {
+          border-color:var(--t360-line);border-radius:13px;background:#f7fbff;color:var(--t360-ink);
+        }
+        .t360-chatbot .t360-field::placeholder { color:#71849a; }
+        .t360-chatbot .t360-field:focus {
+          border-color:var(--t360-blue);background:#fff;box-shadow:0 0 0 3px rgba(48,119,197,.12);
+        }
+        .t360-chatbot .t360-send {
+          border-radius:13px;background:linear-gradient(130deg,var(--t360-blue),var(--t360-indigo));
+          color:#fff;box-shadow:0 8px 18px rgba(48,119,197,.18);
+        }
+        .t360-chatbot .t360-send:hover:not(:disabled) { box-shadow:0 12px 24px rgba(48,119,197,.28); }
+        .t360-chatbot .t360-send:active:not(:disabled) {
+          transform:scale(.95);background:linear-gradient(130deg,var(--t360-indigo),var(--t360-aqua));
+        }
+        .t360-chatbot :focus-visible { outline:3px solid var(--t360-aqua);outline-offset:3px; }
+
         @media (max-width: 600px) {
           .t360-launcher { right: 16px; bottom: 16px; width: 80px; height: 80px; }
           .t360-core { inset: 19px; }
           .t360-tag { right: 108px; bottom: 36px; }
           .t360-panel { right: 12px; left: 12px; width: auto; bottom: 108px; height: min(600px, calc(100dvh - 124px)); }
+          .t360-chatbot .t360-panel { border-radius:20px 20px 8px 20px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .t360-ring, .t360-wait svg { animation: none; }
           .t360-tag { animation: none; }
           .t360-panel, .t360-core, .t360-launcher { transition: none; }
         }
+
+        .t360-chatbot button.t360-chip { color: #3077c5; border-color: #3077c5; }
+        .t360-chatbot button.t360-chip:hover:not(:disabled) { background: #3077c5; color: #fff; }
       `}</style>
 
-      <div className="t360">
+      <div className="t360 t360-chatbot">
         {showTag && !isOpen && <div className="t360-tag">Questions? Ask Thiran</div>}
 
         <button
@@ -404,7 +497,7 @@ const ChatBot = () => {
 
         <section id="t360-panel" className="t360-panel" data-open={isOpen} role="dialog" aria-label="Thiran360AI assistant" aria-hidden={!isOpen}>
           <header className="t360-head">
-            <div className="t360-badge" aria-hidden="true">360</div>
+            <div className="t360-badge" aria-hidden="true"><img src="/Thiran360Ai.png" alt="" /></div>
             <div>
               <h3 className="t360-title">Thiran360AI</h3>
               <p className="t360-status">Assistant online</p>
@@ -428,8 +521,8 @@ const ChatBot = () => {
               <div className="t360-msg" data-from="bot">
                 <div className="t360-wait" aria-label="Assistant is typing">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="3.2" strokeLinecap="round">
-                    <circle cx="12" cy="12" r="9" stroke="#D3DDDA" />
-                    <path d="M12 3a9 9 0 0 1 9 9" stroke="#F4A81D" />
+                    <circle cx="12" cy="12" r="9" stroke="#D8E3ED" />
+                    <path d="M12 3a9 9 0 0 1 9 9" stroke="#22B7A5" />
                   </svg>
                 </div>
               </div>
